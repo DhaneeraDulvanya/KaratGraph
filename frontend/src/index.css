@@ -1552,3 +1552,9 @@ body {
     min-width: 800px;
   }
 }
+
+.backend-status {
+  color: #22c55e !important;
+  margin-top: 6px;
+  font-size: 12px !important;
+}
