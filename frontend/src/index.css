@@ -1017,3 +1017,538 @@ body {
     min-width: 650px;
   }
 }
+
+/* ========================================
+   ADMIN DASHBOARD
+======================================== */
+
+.admin-dashboard {
+  min-height: 100vh;
+
+  background: #020617;
+
+  color: white;
+
+  display: flex;
+}
+
+
+/* ========================================
+   ADMIN SIDEBAR
+======================================== */
+
+.admin-sidebar {
+  width: 250px;
+
+  min-height: 100vh;
+
+  background: #0f172a;
+
+  border-right: 1px solid #1e293b;
+
+  padding: 28px 18px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  position: fixed;
+
+  left: 0;
+  top: 0;
+  bottom: 0;
+}
+
+
+/* ========================================
+   ADMIN MAIN
+======================================== */
+
+.admin-main {
+  margin-left: 250px;
+
+  width: calc(100% - 250px);
+
+  padding: 35px 42px;
+
+  max-width: 1600px;
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.admin-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 35px;
+}
+
+.admin-header h1 {
+  font-size: 28px;
+
+  margin-bottom: 7px;
+}
+
+.admin-header p {
+  color: #64748b;
+
+  font-size: 14px;
+}
+
+.admin-profile {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+}
+
+.admin-avatar {
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background: #164e63;
+
+  color: #67e8f9;
+
+  font-weight: 700;
+}
+
+.admin-profile strong {
+  display: block;
+
+  font-size: 14px;
+}
+
+.admin-profile span {
+  display: block;
+
+  color: #64748b;
+
+  font-size: 12px;
+
+  margin-top: 3px;
+}
+
+
+/* ========================================
+   ADMIN STATISTICS
+======================================== */
+
+.admin-stats-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 18px;
+
+  margin-bottom: 35px;
+}
+
+.admin-stat-card {
+  background: #0f172a;
+
+  border: 1px solid #1e293b;
+
+  border-radius: 12px;
+
+  padding: 22px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 17px;
+}
+
+.admin-stat-icon {
+  width: 45px;
+  height: 45px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: rgba(34, 211, 238, 0.08);
+
+  font-size: 19px;
+}
+
+.admin-stat-card span {
+  display: block;
+
+  color: #64748b;
+
+  font-size: 12px;
+
+  margin-bottom: 5px;
+}
+
+.admin-stat-card strong {
+  display: block;
+
+  font-size: 25px;
+}
+
+
+/* ========================================
+   SECTIONS
+======================================== */
+
+.admin-section {
+  margin-bottom: 35px;
+}
+
+.admin-section-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 17px;
+}
+
+.admin-section-header h2 {
+  font-size: 19px;
+
+  margin-bottom: 5px;
+}
+
+.admin-section-header p {
+  color: #64748b;
+
+  font-size: 13px;
+}
+
+.admin-status {
+  padding: 6px 12px;
+
+  border-radius: 20px;
+
+  background: rgba(34, 197, 94, 0.08);
+
+  color: #4ade80;
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+
+/* ========================================
+   ACTIVE TOURNAMENT
+======================================== */
+
+.active-tournament {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(8, 47, 73, 0.8),
+      rgba(15, 23, 42, 0.95)
+    );
+
+  border: 1px solid #164e63;
+
+  border-radius: 14px;
+
+  padding: 25px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 30px;
+}
+
+.active-tournament-info {
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+}
+
+.tournament-large-icon {
+  width: 55px;
+  height: 55px;
+
+  border-radius: 12px;
+
+  background: rgba(34, 211, 238, 0.1);
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  font-size: 25px;
+}
+
+.active-tournament-info h3 {
+  font-size: 18px;
+
+  margin-bottom: 5px;
+}
+
+.active-tournament-info p {
+  color: #64748b;
+
+  font-size: 13px;
+
+  margin-bottom: 12px;
+}
+
+.tournament-meta {
+  display: flex;
+
+  gap: 20px;
+
+  color: #94a3b8;
+
+  font-size: 12px;
+}
+
+.schedule-button {
+  padding: 10px 18px;
+
+  border-radius: 8px;
+
+  background: #06b6d4;
+
+  color: #02131a;
+
+  text-decoration: none;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+.schedule-button:hover {
+  background: #22d3ee;
+}
+
+
+/* ========================================
+   GRAPH ANALYSIS
+======================================== */
+
+.analysis-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 18px;
+}
+
+.analysis-card {
+  background: #0f172a;
+
+  border: 1px solid #1e293b;
+
+  border-radius: 12px;
+
+  padding: 21px;
+}
+
+.analysis-label {
+  color: #64748b;
+
+  display: block;
+
+  font-size: 12px;
+
+  margin-bottom: 9px;
+}
+
+.analysis-card strong {
+  display: block;
+
+  font-size: 28px;
+
+  margin-bottom: 8px;
+}
+
+.analysis-card p {
+  color: #64748b;
+
+  font-size: 11px;
+
+  line-height: 1.5;
+}
+
+.success-number {
+  color: #4ade80;
+}
+
+
+/* ========================================
+   SCHEDULE TABLE
+======================================== */
+
+.schedule-table-wrapper {
+  background: #0f172a;
+
+  border: 1px solid #1e293b;
+
+  border-radius: 12px;
+
+  overflow: hidden;
+}
+
+.schedule-table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  text-align: left;
+}
+
+.schedule-table th {
+  padding: 14px 18px;
+
+  color: #64748b;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  border-bottom: 1px solid #1e293b;
+}
+
+.schedule-table td {
+  padding: 16px 18px;
+
+  color: #cbd5e1;
+
+  font-size: 13px;
+
+  border-bottom: 1px solid #172033;
+}
+
+.schedule-table tr:last-child td {
+  border-bottom: none;
+}
+
+.schedule-status {
+  padding: 5px 9px;
+
+  border-radius: 20px;
+
+  font-size: 10px;
+
+  font-weight: 600;
+}
+
+.schedule-status.upcoming {
+  color: #22d3ee;
+
+  background: rgba(34, 211, 238, 0.08);
+}
+
+
+/* ========================================
+   ADMIN RESPONSIVE
+======================================== */
+
+@media (max-width: 1100px) {
+
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .analysis-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .active-tournament {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .tournament-meta {
+    flex-wrap: wrap;
+  }
+}
+
+
+@media (max-width: 750px) {
+
+  .admin-sidebar {
+    width: 70px;
+
+    padding: 20px 10px;
+  }
+
+  .admin-sidebar .dashboard-logo span {
+    display: none;
+  }
+
+  .admin-sidebar .dashboard-logo {
+    justify-content: center;
+  }
+
+  .admin-sidebar .nav-item {
+    justify-content: center;
+
+    font-size: 0;
+  }
+
+  .admin-sidebar .nav-item span {
+    font-size: 17px;
+  }
+
+  .admin-main {
+    margin-left: 70px;
+
+    width: calc(100% - 70px);
+
+    padding: 25px 20px;
+  }
+
+  .admin-header {
+    align-items: flex-start;
+  }
+
+  .admin-profile {
+    display: none;
+  }
+
+  .admin-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analysis-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-table-wrapper {
+    overflow-x: auto;
+  }
+
+  .schedule-table {
+    min-width: 800px;
+  }
+}
