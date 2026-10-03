@@ -1,6 +1,21 @@
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { checkBackend } from "../../services/api";
 
 function PlayerDashboard() {
+  const [backendStatus, setBackendStatus] = useState("");
+
+  useEffect(() => {
+    checkBackend()
+      .then((data) => {
+        setBackendStatus(data.status);
+      })
+      .catch((error) => {
+        console.error(error);
+        setBackendStatus("Backend connection failed");
+      });
+  }, []);
+
   return (
     <div className="player-dashboard">
 
@@ -61,7 +76,9 @@ function PlayerDashboard() {
         <header className="player-header">
 
           <div>
-            <h1>Welcome back, Kasun! 👋</h1>
+            <p className="backend-status">
+              {backendStatus}
+            </p>
 
             <p>
               Manage your Karate tournaments and matches.
