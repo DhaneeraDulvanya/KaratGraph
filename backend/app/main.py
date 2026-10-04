@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.database.connection import database
+
 
 app = FastAPI(
     title="KaratGraph API",
@@ -46,3 +48,26 @@ def health_check():
     return {
         "status": "KaratGraph API is running"
     }
+
+# ==============================
+# Database Test
+# ==============================
+
+@app.get("/api/database-test")
+def database_test():
+
+    try:
+
+        database.command("ping")
+
+        return {
+            "status": "success",
+            "message": "MongoDB connection successful"
+        }
+
+    except Exception as error:
+
+        return {
+            "status": "error",
+            "message": str(error)
+        }
