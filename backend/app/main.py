@@ -3,6 +3,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.database.connection import database
 
+from app.routes.auth import router as auth_router
+
 
 app = FastAPI(
     title="KaratGraph API",
@@ -11,9 +13,7 @@ app = FastAPI(
 )
 
 
-# ==============================
 # CORS
-# ==============================
 
 origins = [
     "http://localhost:5173",
@@ -29,10 +29,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Routes
 
-# ==============================
+app.include_router(auth_router)
+
+
 # Root Endpoint
-# ==============================
 
 @app.get("/")
 def root():
@@ -49,9 +51,8 @@ def health_check():
         "status": "KaratGraph API is running"
     }
 
-# ==============================
+
 # Database Test
-# ==============================
 
 @app.get("/api/database-test")
 def database_test():
