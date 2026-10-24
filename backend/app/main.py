@@ -5,6 +5,7 @@ from app.database.connection import database
 
 from app.routes.auth import router as auth_router
 from app.routes.protected import router as protected_router
+from app.routes.tournaments import router as tournaments_router
 
 
 app = FastAPI(
@@ -34,6 +35,7 @@ app.add_middleware(
 
 app.include_router(auth_router)
 app.include_router(protected_router)
+app.include_router(tournaments_router)
 
 
 # Root Endpoint
