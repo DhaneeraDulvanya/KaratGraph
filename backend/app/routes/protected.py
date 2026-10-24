@@ -1,3 +1,4 @@
+
 from fastapi import APIRouter, Depends
 
 from app.routes.dependencies import (
@@ -5,7 +6,10 @@ from app.routes.dependencies import (
     require_admin,
 )
 
-router = APIRouter(prefix="/api", tags=["Protected Routes"])
+router = APIRouter(
+    prefix="/api",
+    tags=["Protected Routes"],
+)
 
 
 @router.get("/me")
