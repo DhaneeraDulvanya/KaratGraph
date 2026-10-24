@@ -7,6 +7,7 @@ from app.routes.auth import router as auth_router
 from app.routes.protected import router as protected_router
 from app.routes.tournaments import router as tournaments_router
 from app.routes.matches import router as matches_router
+from app.routes.conflict_graph import router as conflict_graph_router
 
 
 app = FastAPI(
@@ -38,7 +39,7 @@ app.include_router(auth_router)
 app.include_router(protected_router)
 app.include_router(tournaments_router)
 app.include_router(matches_router)
-
+app.include_router(conflict_graph_router)
 
 # Root Endpoint
 
