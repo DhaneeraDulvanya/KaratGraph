@@ -1,5 +1,6 @@
 
 from datetime import datetime, timezone
+from itertools import combinations
 
 import networkx as nx
 from bson import ObjectId
@@ -60,9 +61,7 @@ def build_conflict_graph(matches: list[dict]) -> nx.Graph:
         )
 
     # An edge connects events sharing at least one competitor.
-    for first_id, second_id in __import__(
-        "itertools"
-    ).combinations(graph.nodes, 2):
+    for first_id, second_id in combinations(graph.nodes, 2):
         first_players = set(
             graph.nodes[first_id]["competitor_ids"]
         )
