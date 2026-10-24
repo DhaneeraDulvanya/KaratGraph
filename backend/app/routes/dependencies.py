@@ -1,25 +1,34 @@
-from fastapi import Depends, HTTPException, status
-from fastapi.security import OAuth2PasswordBearer
-from jose import JWTError, jwt
-import os
-from dotenv import load_dotenv
 
-from app.database.connection import database
+import os
 
 from bson import ObjectId
 from bson.errors import InvalidId
+from dotenv import load_dotenv
+from fastapi import Depends, HTTPException, status
+from fastapi.security import OAuth2PasswordBearer
+from jose import JWTError, jwt
+
+from app.database.connection import database
 
 load_dotenv()
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
+users_collection = database["users"]
+
+oauth2_scheme = OAuth2PasswordBearer(
+    tokenUrl="/api/auth/login"
+)
 
 
-def get_current_user(token: str = Depends(oauth2_scheme)):
+def get_current_user(
+    token: str = Depends(oauth2_scheme),
+):
     secret_key = os.getenv("JWT_SECRET_KEY")
     algorithm = os.getenv("JWT_ALGORITHM", "HS256")
 
     if not secret_key:
-        raise RuntimeError("JWT_SECRET_KEY is missing from .env")
+        raise RuntimeError(
+            "JWT_SECRET_KEY is missing from .env"
+        )
 
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
@@ -35,6 +44,7 @@ def get_current_user(token: str = Depends(oauth2_scheme)):
         )
 
         user_id = payload.get("sub")
+
         if not user_id:
             raise credentials_exception
 
@@ -43,10 +53,12 @@ def get_current_user(token: str = Depends(oauth2_scheme)):
 
     try:
         object_id = ObjectId(user_id)
-    except InvalidId:
+    except (InvalidId, TypeError):
         raise credentials_exception
 
-    user = database["users"].find_one({"_id": object_id})
+    user = users_collection.find_one(
+        {"_id": object_id}
+    )
 
     if not user:
         raise credentials_exception
@@ -59,7 +71,9 @@ def get_current_user(token: str = Depends(oauth2_scheme)):
     }
 
 
-def require_admin(current_user: dict = Depends(get_current_user)):
+def require_admin(
+    current_user: dict = Depends(get_current_user),
+):
     if current_user["role"] != "admin":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
