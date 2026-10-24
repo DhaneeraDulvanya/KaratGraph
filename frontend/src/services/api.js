@@ -97,3 +97,9 @@ export async function registerPlayer(name, email, password) {
     });
   }
 }
+
+export async function getPlayers() {
+  const { data } = await api.get("/players");
+  return data;
+}
+
