@@ -49,6 +49,21 @@ export async function getMatches() {
   return data;
 }
 
+export async function createMatch(matchData) {
+  const { data } = await api.post("/matches", matchData);
+  return data;
+}
+
+export async function updateMatch(matchId, matchData) {
+  const { data } = await api.put(`/matches/${matchId}`, matchData);
+  return data;
+}
+
+export async function deleteMatch(matchId) {
+  const { data } = await api.delete(`/matches/${matchId}`);
+  return data;
+}
+
 export function clearAuth() {
   localStorage.removeItem("access_token");
   localStorage.removeItem("role");
