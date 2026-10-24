@@ -15,7 +15,7 @@ load_dotenv()
 users_collection = database["users"]
 
 oauth2_scheme = OAuth2PasswordBearer(
-    tokenUrl="/api/auth/login"
+    tokenUrl="/api/auth/token"
 )
 
 
