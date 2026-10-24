@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, status
 from pymongo.errors import DuplicateKeyError
 
-from app.database.connection import database, db
+from app.database.connection import database
 from app.models.user import UserCreate
 from app.services.auth_service import hash_password
 
@@ -23,11 +23,11 @@ class LoginRequest(BaseModel):
     email: EmailStr
     password: str
 
-
+# Login Endpoint
 @router.post("/login")
 def login(user_data: LoginRequest):
     # Find the account using its email
-    user = db["users"].find_one({
+    user = database["users"].find_one({
         "email": user_data.email
     })
 
