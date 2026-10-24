@@ -1,9 +1,15 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, status
 from pymongo.errors import DuplicateKeyError
 
-from app.database.connection import database
+from app.database.connection import database, db
 from app.models.user import UserCreate
 from app.services.auth_service import hash_password
+
+from pydantic import BaseModel, EmailStr
+from app.services.auth_service import (
+    verify_password,
+    create_access_token,
+)
 
 
 router = APIRouter(
@@ -11,8 +17,48 @@ router = APIRouter(
     tags=["Authentication"]
 )
 
-
 users_collection = database["users"]
+
+class LoginRequest(BaseModel):
+    email: EmailStr
+    password: str
+
+
+@router.post("/login")
+def login(user_data: LoginRequest):
+    # Find the account using its email
+    user = db["users"].find_one({
+        "email": user_data.email
+    })
+
+    # Reject unknown accounts or incorrect passwords
+    if not user or not verify_password(
+        user_data.password,
+        user["password"],
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid email or password",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    # Use the MongoDB ID as the token subject
+    access_token = create_access_token({
+        "sub": str(user["_id"]),
+        "role": user.get("role", "player"),
+    })
+
+    return {
+        "message": "Login successful",
+        "access_token": access_token,
+        "token_type": "bearer",
+        "user": {
+            "id": str(user["_id"]),
+            "name": user.get("name", ""),
+            "email": user["email"],
+            "role": user.get("role", "player"),
+        },
+    }
 
 
 @router.post("/register")
