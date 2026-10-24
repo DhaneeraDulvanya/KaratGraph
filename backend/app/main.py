@@ -4,7 +4,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.database.connection import database
 
 from app.routes.auth import router as auth_router
-
 from app.routes.protected import router as protected_router
 
 
