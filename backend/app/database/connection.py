@@ -8,7 +8,7 @@ load_dotenv()
 
 
 MONGODB_URL = os.getenv("MONGODB_URL")
-DATABASE_NAME = os.getenv("DATABASE_NAME", "karatgraph")
+DATABASE_NAME = os.getenv("DATABASE_NAME", "KaratGraph")
 
 
 if not MONGODB_URL:
