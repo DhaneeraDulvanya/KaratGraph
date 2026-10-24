@@ -4,7 +4,10 @@ from jose import JWTError, jwt
 import os
 from dotenv import load_dotenv
 
-from app.database.connection import db
+from app.database.connection import database
+
+from bson import ObjectId
+from bson.errors import InvalidId
 
 load_dotenv()
 
@@ -38,9 +41,12 @@ def get_current_user(token: str = Depends(oauth2_scheme)):
     except JWTError:
         raise credentials_exception
 
-    user = db["users"].find_one({"_id": __import__(
-        "bson"
-    ).ObjectId(user_id)})
+    try:
+        object_id = ObjectId(user_id)
+    except InvalidId:
+        raise credentials_exception
+
+    user = database["users"].find_one({"_id": object_id})
 
     if not user:
         raise credentials_exception
