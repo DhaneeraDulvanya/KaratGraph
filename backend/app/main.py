@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi import HTTPException, status
+from pymongo.errors import PyMongoError
 
 from app.database.connection import database
 
@@ -9,7 +11,8 @@ from app.routes.tournaments import router as tournaments_router
 from app.routes.matches import router as matches_router
 from app.routes.conflict_graph import router as conflict_graph_router
 from app.routes.scheduling import router as scheduling_router
-
+from app.routes.players import router as players_router
+from app.routes.player import router as player_router
 
 app = FastAPI(
     title="KaratGraph API",
@@ -42,6 +45,8 @@ app.include_router(tournaments_router)
 app.include_router(matches_router)
 app.include_router(conflict_graph_router)
 app.include_router(scheduling_router)
+app.include_router(players_router)
+app.include_router(player_router)
 
 # Root Endpoint
 
@@ -65,19 +70,14 @@ def health_check():
 
 @app.get("/api/database-test")
 def database_test():
-
     try:
-
         database.command("ping")
-
         return {
             "status": "success",
             "message": "MongoDB connection successful"
         }
-
-    except Exception as error:
-
-        return {
-            "status": "error",
-            "message": str(error)
-        }
+    except PyMongoError as error:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="MongoDB connection failed",
+        ) from error
