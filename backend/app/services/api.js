@@ -53,3 +53,4 @@ export async function registerPlayer(
 
   return data;
 }
+
